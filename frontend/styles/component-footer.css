@@ -1,0 +1,55 @@
+.component-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: -20px;
+    background: white;
+    border-radius: 25px 25px 0 0;
+    overflow: hidden;
+}
+
+.component-footer .contributors {
+    display: flex;
+}
+
+.component-footer .contributors img {
+    width: 34px;
+    height: 34px;
+    margin-left: -10px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #94949477;
+    transition: transform 0.25s ease;
+}
+
+.component-footer .contributors img:first-child {
+    margin-left: 0;
+}
+
+.component-footer .contributors img:hover {
+    transform: translateY(-4px);
+}
+
+.component-footer .note {
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.component-footer .footer-demo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #94949433;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.component-footer .footer-demo img {
+    object-fit: contain;
+}

@@ -26,6 +26,32 @@ async function showProfile(account) {
     await loadOffers(contract, account);
 }
 
+// ОБНОВЯВАНЕ В РЕАЛНО ВРЕМЕ
+
+// async function showProfile(account) {
+//     contract?.runner.provider.removeAllListeners();                       // без дублирани слушатели
+//     contract = await getContract(account, ethereum);
+
+//     address.textContent = `${account.slice(0, 6)}...${account.slice(-4)}`;
+//     connectButton.classList.replace("d-flex", "d-none");
+//     profile.classList.replace("d-none", "d-flex");
+
+//     document.getElementById("walletDisconnected").classList.add("d-none");
+//     document.getElementById("walletConnected").classList.remove("d-none");
+
+//     const refresh = async () => {
+//         await loadBalance(contract, account);
+//         await loadDetails(contract);
+//         await loadOffers(contract, account);
+//     };
+
+//     await refresh();
+
+//     contract.runner.provider.pollingInterval = 10000;     // по-рядко питане към RPC-то
+//     contract.runner.provider.on("block", refresh);     //обновява и баланса, но е възможно да има твърде много заявки(трябва да се тества).
+//     contract.on("*", refresh);    // Това е решение за горния ред ако има проблем със заявките.
+// }
+
 try {
     const accounts = await ethereum.request({
         method: "eth_accounts"

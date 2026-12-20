@@ -22,7 +22,7 @@
     "esbuild@0.28.2": true
   },
   "dependencies": {
-    "ethers": "^6.17.0"
+    "ethers": "^6.18.0"
   },
   "overrides": {
     "ethers": {

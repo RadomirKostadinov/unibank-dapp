@@ -1,6 +1,6 @@
 import { ethers } from "ethers";
 import { input } from "@inquirer/prompts";
-import { createOffer, deleteOffer, replaceOfferPrice, acceptOffer} from "../scripts/offerService.js";
+import { createOffer, deleteOffer, replaceOfferPrice, acceptOffer} from "../frontend/scripts/ipfs/offerService.js";
 import { uploadOffer, getOffer } from "../frontend/scripts/ipfs/ipfsService.js";
 import artifact from "../artifacts/contracts/UniBank.sol/UniBank.json" with { type: "json" };
 
