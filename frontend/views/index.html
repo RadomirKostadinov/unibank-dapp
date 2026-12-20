@@ -116,16 +116,19 @@
                         <div id="offersList"></div>
 
                         <template id="offerTemplate">
-                            <div class="offer d-flex align-items-center gap-2">
-                                <i class="bi bi-person-circle fs-2 text-primary"></i>
+                            <div class="offer d-flex align-items-center gap-3">
+                                
+                                <div class="offer-avatar"></div>
 
                                 <div class="me-auto">
+                                    <div class="offer-name"></div>
                                     <div class="offer-address"></div>
-                                    <div class="offer-cid"></div>
                                 </div>
 
-                                <button type="button" class="btn btn-light text-primary bi bi-pencil edit-btn"></button>
-                                <button type="button" class="btn btn-light text-danger bi bi-trash3 delete-btn"></button>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn bi bi-pencil edit-btn"></button>
+                                    <button type="button" class="btn bi bi-trash3 delete-btn"></button>
+                                </div>
                             </div>
                         </template>
                     </div>
@@ -139,6 +142,12 @@
                                 <i class="bi bi-arrow-return-left"></i>
                             </button>
                         </div>
+                        <label for="buyerName" class="form-label">Buyer name</label>
+
+                            <div class="offer-input d-flex align-items-center gap-3 mb-3">
+                                <i class="bi bi-person"></i>
+                                <input id="buyerName" type="text" placeholder="John Doe" maxlength="50">
+                            </div>
 
                         <label for="buyerAddress" class="form-label">Buyer address</label>
 
@@ -164,7 +173,43 @@
                     </div>
 
                     <div id="replaceOffer" class="d-none">
-                        <h2>Edit offer</h2>
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                            <h2>Edit offer</h2>
+
+                            <button id="cancelReplace" type="button"
+                                class="btn btn-light rounded-circle d-flex align-items-center justify-content-center p-0">
+                                <i class="bi bi-arrow-return-left"></i>
+                            </button>
+                        </div>
+
+                        <label for="editBuyerName" class="form-label">Buyer name</label>
+
+                        <div class="offer-input d-flex align-items-center gap-3 mb-3">
+                            <i class="bi bi-person"></i>
+                            <input id="editBuyerName" type="text" maxlength="50">
+                        </div>
+
+                        <label for="editBuyerAddress" class="form-label">Buyer address</label>
+
+                        <div class="offer-input d-flex align-items-center gap-3 mb-3">
+                            <i class="bi bi-wallet2"></i>
+                            <input id="editBuyerAddress" type="text" readonly>
+                        </div>
+
+                        <label for="editOfferPrice" class="form-label">Price</label>
+
+                        <div class="offer-input d-flex align-items-center gap-3 mb-3">
+                            <i class="bi bi-currency-exchange"></i>
+                            <input id="editOfferPrice" type="text" inputmode="decimal">
+                            <span>ETH</span>
+                        </div>
+
+                        <div class="text-end">
+                            <button id="confirmReplace" type="button"
+                                class="btn btn-primary rounded-pill px-4 py-1">
+                                Save changes
+                            </button>
+                        </div>
                     </div>
 
                     <div id="deleteOffer" class="d-none">
@@ -202,18 +247,18 @@
                             <div class="detail d-flex align-items-center gap-2">
                                 <i class="bi bi-person"></i>
                                 <span>Seller</span>
-                                <span id="offerSeller" class="ms-auto"></span>
+                                <span class="offer-seller ms-auto"></span>
                             </div>
 
                             <div class="detail d-flex align-items-center gap-2">
                                 <i class="bi bi-currency-exchange"></i>
                                 <span>Price</span>
-                                <span id="receivedPrice" class="ms-auto"></span>
+                                <span class="offer-price ms-auto"></span>
                             </div>
 
                             <div class="text-end mt-3">
                                 <button id="acceptOfferBtn" type="button"
-                                    class="btn btn-primary rounded-pill px-3 py-1">
+                                    class="btn btn-primary rounded-pill px-4 py-1">
                                     Accept offer
                                 </button>
                             </div>
@@ -221,25 +266,47 @@
                     </div>
 
                     <div id="acceptOffer" class="d-none">
-                        <h2>Accept offer</h2>
+                        <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-3">
+                            <i class="bi bi-check-circle text-success fs-5"></i>
+                            <h2>Accept offer</h2>
+                        </div>
+
+                        <p class="text-secondary">Are you sure you want to accept this offer?</p>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="text-secondary">Seller</span>
+                            <span class="offer-seller fw-semibold"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <button id="cancelAccept" type="button"
+                                class="btn btn-light rounded-pill px-3 py-1">
+                                Cancel
+                            </button>
+
+                            <button id="confirmAccept" type="button"
+                                class="btn btn-primary rounded-pill px-3 py-1">
+                                Accept for <span class="offer-price"></span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div id="pending" class="d-none">
-                        <h2>Waiting for confirmation...</h2>
-                    </div>
+                </div>
+                <div id="pending" class="d-none">
+                    <h2>Waiting for confirmation...</h2>
+                </div>
 
-                    <div id="offersMessage" class="text-center d-none">
-                        <i class="bi bi-inbox"></i>
-                        <h3 id="offersMessageText" class="mb-1">No offers yet</h3>
-                        <p class="mb-0">Your active offers will appear here.</p>
-                    </div>
+                <div id="offersMessage" class="text-center d-none">
+                    <i class="bi bi-inbox"></i>
+                    <h3 id="offersMessageText" class="mb-1">No offers yet</h3>
+                    <p class="mb-0">Your active offers will appear here.</p>
                 </div>
             </section>
         </div>
-        <div class="text-center my-2 mb-5">
-            <a href="https://sepolia.etherscan.io/address/0xdBAd41E6B91Fd10857E5519b0d1F2D8F733F1AB9"
-            class="d-inline-flex align-items-center gap-2 text-white text-decoration-none fw-semibold"
-            target="_blank" rel="noopener noreferrer">
+        <div class="text-center my-2">
+            <a href="https://sepolia.etherscan.io/address/0xEA36774f5ed4d4eaf59C7cceb3f82436dB64A6d3"
+                class="d-inline-flex align-items-center gap-2 text-white text-decoration-none fw-semibold"
+                target="_blank" rel="noopener noreferrer">
                 View on Etherscan <i class="bi bi-arrow-up-right"></i>
             </a>
         </div>

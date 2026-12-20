@@ -24,3 +24,8 @@ await contract.waitForDeployment();
 
 console.log("Contract address:", await contract.getAddress());
 console.log("Owner:", await contract.owner());
+
+const receipt = await contract.deploymentTransaction().wait();
+
+console.log("Deployment block:", receipt.blockNumber);
+console.log("Transaction hash:", receipt.hash);

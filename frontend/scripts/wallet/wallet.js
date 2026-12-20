@@ -24,6 +24,21 @@ async function showProfile(account) {
     await loadBalance(contract, account);
     await loadDetails(contract);
     await loadOffers(contract, account);
+
+    const events = ["OfferCreated", "OfferDeleted", "OfferPriceReplaced", "OfferAccepted"];
+
+    for (const event of events) {
+        await contract.on(event, () => {
+            if (document.querySelector("#sentOffers:not(.d-none), #receivedOffer:not(.d-none)")) {
+                loadOffers(contract, account).catch(console.error);
+            }
+        });
+    }
+
+    await contract.runner.provider.on("block", () => {
+        loadBalance(contract, account).catch(console.error);
+        loadDetails(contract).catch(console.error);
+    });
 }
 
 // ОБНОВЯВАНЕ В РЕАЛНО ВРЕМЕ

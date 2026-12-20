@@ -1,8 +1,21 @@
 {
-    "address": "0xdBAd41E6B91Fd10857E5519b0d1F2D8F733F1AB9",
+    "address": "0xEA36774f5ed4d4eaf59C7cceb3f82436dB64A6d3",
     "chainId": "11155111",
-    "deploymentBlock": 12363353,
+    "deploymentBlock": 12376652,
     "abi": [
+        {
+            "inputs": [],
+            "name": "getBuyers",
+            "outputs": [
+                {
+                    "internalType": "address[]",
+                    "name": "",
+                    "type": "address[]"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
         {
             "inputs": [],
             "stateMutability": "nonpayable",
@@ -664,6 +677,11 @@
                     "internalType": "bytes32",
                     "name": "hash",
                     "type": "bytes32"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "epoch",
+                    "type": "uint256"
                 }
             ],
             "stateMutability": "view",

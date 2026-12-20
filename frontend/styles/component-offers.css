@@ -14,8 +14,8 @@
 
 /* Sent offers */
 .offer {
-    padding: 14px 0;
-    border-bottom: 1px solid #e1e6f0;
+    padding: 18px 0;
+    border-bottom: 1px solid #e8ecf4;
 }
 
 .offer:last-child {
@@ -23,16 +23,42 @@
     padding-bottom: 0;
 }
 
-.offer-address {
+.offer-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #edf2ff;
+    color: #2454ff;
     font-size: 15px;
     font-weight: 600;
-    color: #101d40;
+    letter-spacing: 0.5px;
 }
 
-.offer-price {
-    font-size: 14px;
+.offer-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #101d40;
+    margin-bottom: 3px;
+}
+
+.offer-address {
+    font-size: 13px;
     font-weight: 500;
     color: #586585;
+}
+
+.offer-address {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #edf2ff;
+    color: #2454ff;
+    font-size: 11px;
+    font-weight: 500;
 }
 
 .offer .btn {
@@ -41,6 +67,26 @@
     padding: 0;
     border: none;
     border-radius: 12px;
+}
+
+.edit-btn {
+    background: #edf2ff;
+    color: #2454ff;
+}
+
+.edit-btn:hover {
+    background: #2454ff;
+    color: white;
+}
+
+.delete-btn {
+    background: #fff0f1;
+    color: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #dc3545;
+    color: white;
 }
 
 #createOfferBtn {
@@ -103,6 +149,19 @@
 .offer-input span {
     font-size: 14px;
     font-weight: 600;
+    color: #586585;
+}
+
+/* Offer name */
+.offer-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #101d40;
+}
+
+.offer-address {
+    font-size: 13px;
+    font-weight: 500;
     color: #586585;
 }
 
@@ -198,6 +257,38 @@
     font-weight: 500;
     color: #586585;
     animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* Received offer */
+#receivedOfferDetails .detail {
+    padding: 14px 0;
+    border-bottom: 1px solid #e8ecf4;
+    font-size: 15px;
+    font-weight: 500;
+    color: #586585;
+}
+
+#receivedOfferDetails .detail i {
+    font-size: 20px;
+    color: #2454ff;
+}
+
+#receivedOfferDetails .offer-seller {
+    font-size: 15px;
+    font-weight: 600;
+    color: #101d40;
+}
+
+#receivedOfferDetails .offer-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2454ff;
+}
+
+#confirmAccept .offer-price {
+    color: inherit;
+    font-size: inherit;
+    font-weight: 600;
 }
 
 /* Animations */

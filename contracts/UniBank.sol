@@ -44,6 +44,9 @@ contract UniBank {
 
     // Mapping of ownership sale offers by buyer address
     mapping(address => SaleOffer) public saleOffers;
+
+    // Active buyers by ownership epoch
+    mapping(uint256 => address[]) private buyers;
     
     /**
      * @notice Structure to hold information about each deposit
@@ -61,7 +64,8 @@ contract UniBank {
      */
     struct SaleOffer {
         string cid;
-        bytes32 hash;                    
+        bytes32 hash;  
+        uint256 epoch;                  
     }
 
     // ============================================
@@ -149,7 +153,7 @@ contract UniBank {
      * @notice Ensures the offer exists
      */
     modifier onlyIfOfferExists(address buyer) {
-        require(bytes(saleOffers[buyer].cid).length != 0, "An offer doesn't exist");
+        require(bytes(saleOffers[buyer].cid).length != 0 && saleOffers[buyer].epoch == ownershipEpoch, "An offer doesn't exist");
         _;
     }
 
@@ -222,16 +226,21 @@ contract UniBank {
      * @param cid ID of IPFS offer.json
      */
     function createOffer(address buyer, uint256 price, uint256 epoch, string calldata cid) external onlyOwner onlyIfAddressValid(buyer) onlyIfPricePositive(price) {
-        require(bytes(saleOffers[buyer].cid).length == 0, "An offer already exists");
+        require(bytes(saleOffers[buyer].cid).length == 0 || saleOffers[buyer].epoch != ownershipEpoch, "An offer already exists");
+        require(bytes(cid).length > 0, "Invalid CID");
         require(epoch == ownershipEpoch, "Invalid epoch");
 
         bytes32 offerHash = keccak256(abi.encode(buyer, price, epoch));
         
         saleOffers[buyer] = SaleOffer({
             cid: cid,
-            hash: offerHash
+            hash: offerHash,
+            epoch: epoch
+
         });
-        
+
+        buyers[ownershipEpoch].push(buyer);
+
         emit OfferCreated(buyer, price);
     }
 
@@ -253,11 +262,15 @@ contract UniBank {
      * @param cid ID of IPFS offer.json
      */
     function replaceOfferPrice(address buyer, uint256 price, uint256 epoch, string calldata cid) external onlyOwner onlyIfOfferExists(buyer) onlyIfAddressValid(buyer) onlyIfPricePositive(price) {
+        require(epoch == ownershipEpoch, "Invalid epoch");
+        require(bytes(cid).length > 0, "Invalid CID");
+
         bytes32 offerHash = keccak256(abi.encode(buyer, price, epoch));
         
         saleOffers[buyer] = SaleOffer({
             cid: cid,
-            hash: offerHash
+            hash: offerHash,
+            epoch: epoch
         });
 
         emit OfferPriceReplaced(buyer, price);
@@ -424,6 +437,13 @@ contract UniBank {
      */
     function getUserDepositsCount(address user) external view returns (uint256) {
         return deposits[user].length;
+    }
+
+    /**
+    * @notice Returns all buyers for the current ownership epoch
+    */
+    function getBuyers() external view returns (address[] memory) {
+        return buyers[ownershipEpoch];
     }
     
     /**
